@@ -1,10 +1,10 @@
-package com.saas.subscription_platform;
+package com.saas.subscriptionplatform;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SubscriptionPlatformApplicationTests {
+class SubscriptionplatformApplicationTests {
 
 	@Test
 	void contextLoads() {
