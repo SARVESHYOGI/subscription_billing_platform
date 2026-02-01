@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface TenantRepository extends JpaRepository<Tenant, UUID> {
     Optional<Tenant>findByApiKey(String apiKey);
+    boolean existsByName(String name);
 }

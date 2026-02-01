@@ -15,6 +15,11 @@ public class TenantService {
     private final TenantRepository tenantRepository;
 
     public Tenant createTenant(String name){
+
+        if(tenantRepository.existsByName(name)){
+            throw new RuntimeException("Tenant already exist");
+        }
+
         Tenant tenant=new Tenant();
         tenant.setName(name);
         tenant.setApiKey(generateApiKey());
@@ -38,9 +43,14 @@ public class TenantService {
         return tenantRepository.findById(tenantId).orElseThrow(()->new RuntimeException("Tenant Not Found"));
     }
 
+    public Tenant getTenantByApiKey(String apiKey){
+        return tenantRepository.findByApiKey(apiKey).orElseThrow(()->new RuntimeException("Invalid Api Key"));
+    }
+
     @NotNull
     private String generateApiKey(){
         return "tenant_"+UUID.randomUUID();
     }
+
 
 }
